@@ -15,7 +15,7 @@ decodes the files; every operation in between is implemented here.
 *Original, then grayscale, blur, median, sharpen, gradient magnitude, edges,
 Otsu threshold and histogram equalisation — produced by `imgkit sheet`.*
 
-- **42 tests**, Python 3.10–3.12
+- **42 tests**, Python 3.11–3.14
 - Sample images are generated from a fixed seed, so every pixel is known and a
   test can assert what a filter should do to it
 
