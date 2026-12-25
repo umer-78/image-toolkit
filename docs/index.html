@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-scene="kernel" data-fx-compact="" data-look="unbounded" data-hero="center" data-card="tint" data-motif="noise" data-backdrop="dust" data-world="holo">
+<html lang="en" data-scene="kernel" data-fx-compact="" data-look="unbounded" data-hero="right" data-card="tint" data-motif="noise" data-backdrop="dust" data-world="holo" data-live>
 <head>
   <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>imgkit — Image Processing Demo</title>
-  <meta name="description" content="2D convolution, Gaussian blur, Sobel edges, median filter and Otsu threshold — all on canvas in your browser.">
+  <title>Image Toolkit: take a picture apart</title>
+  <meta name="description" content="Blur a photo, clean it, trace its outline. Every filter is written out by hand, and you can watch one work pixel by pixel in 3D. Use your own photo or your camera; nothing leaves your browser.">
   <meta name="theme-color" content="#ad4fb5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#140c15" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232563eb'/><stop offset='1' stop-color='%237c3aed'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><text x='16' y='22' font-size='14' text-anchor='middle' fill='white' font-family='system-ui' font-weight='bold'>IK</text></svg>">
@@ -259,26 +259,26 @@
 
 <!-- fx:v2 -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" id="fx-fonts">
-<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="fx-world.css">
+<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="fx-world.css"><link rel="stylesheet" href="fx-live.css">
 <style>:root { --fx-2: #06b6d4; --fx-3: #f59e0b; }</style>
 <!-- /fx:v2 -->
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Umer Hashmi · projects">
-<meta property="og:title" content="imgkit — Image Processing Demo">
-<meta property="og:description" content="2D convolution, Gaussian blur, Sobel edges, median filter and Otsu threshold — all on canvas in your browser.">
+<meta property="og:title" content="Image Toolkit: take a picture apart">
+<meta property="og:description" content="Blur a photo, clean it, trace its outline. Every filter is written out by hand, and you can watch one work pixel by pixel in 3D. Use your own photo or your camera; nothing leaves your browser.">
 <meta property="og:url" content="https://umer-78.github.io/image-toolkit/">
 <meta property="og:image" content="https://umer-78.github.io/image-toolkit/og.jpg">
-<meta property="og:image:alt" content="imgkit — Image Processing Demo: the live demo">
+<meta property="og:image:alt" content="Image Toolkit: take a picture apart">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /og -->
 <style id="fx-look">:root[data-look] { --font: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif; --fx-display: 'Unbounded', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --fx-display-weight: 700; --fx-tracking: -0.03em; --fx-title-case: none; --fx-radius: 0px; --fx-hero-radius: 10px; --fx-control-radius: 4px; --accent: #ad4fb5; --accent-hover: #9a3ca2; --accent-soft: #fdebfd; --accent-glow: rgb(173 79 181 / 0.16); --on-accent: #ffffff; --fx-2: #669812; --fx-3: #dd871b; --bg: #fdf7fd; --bg-elevated: #fffcff; --surface: #fffdff; --surface-2: #f8f0f9; --surface-3: #f1e8f1; --border: #e4dae5; --border-strong: #cbc0cb; --line: #e4dae5; }
 @media (prefers-color-scheme: dark) { :root[data-look]:not([data-theme="light"]) { --accent: #d67add; --accent-hover: #e593eb; --accent-soft: rgb(214 122 221 / 0.14); --accent-glow: rgb(214 122 221 / 0.2); --on-accent: #180d19; --fx-2: #94c25d; --fx-3: #fba953; --bg: #140c15; --bg-elevated: #1b131c; --surface: #1f1620; --surface-2: #281e28; --surface-3: #322732; --border: #362d36; --border-strong: #483f48; --line: #362d36; } }
 :root[data-look][data-theme="dark"] { --accent: #d67add; --accent-hover: #e593eb; --accent-soft: rgb(214 122 221 / 0.14); --accent-glow: rgb(214 122 221 / 0.2); --on-accent: #180d19; --fx-2: #94c25d; --fx-3: #fba953; --bg: #140c15; --bg-elevated: #1b131c; --surface: #1f1620; --surface-2: #281e28; --surface-3: #322732; --border: #362d36; --border-strong: #483f48; --line: #362d36; }</style>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js" data-fx>
-<link rel="modulepreload" href="fx3d.js" data-fx>
+<link rel="modulepreload" href="vendor/motion.js">
 <link rel="canonical" href="https://umer-78.github.io/image-toolkit/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "imgkit — Image Processing Demo", "url": "https://umer-78.github.io/image-toolkit/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "2D convolution, Gaussian blur, Sobel edges, median filter and Otsu threshold — all on canvas in your browser.", "image": "https://umer-78.github.io/image-toolkit/og.jpg", "sameAs": "https://github.com/umer-78/image-toolkit"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Toolkit: take a picture apart", "url": "https://umer-78.github.io/image-toolkit/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "Blur a photo, clean it, trace its outline. Every filter is written out by hand, and you can watch one work pixel by pixel in 3D. Use your own photo or your camera; nothing leaves your browser.", "image": "https://umer-78.github.io/image-toolkit/og.jpg", "sameAs": "https://github.com/umer-78/image-toolkit"}</script>
+<link rel="stylesheet" href="viz.css"><link rel="stylesheet" href="app.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -291,761 +291,91 @@
     <a class="site-crumb" href="https://umer-78.github.io/">← All projects</a>
     <header class="top">
       <span class="fx-eyebrow">Machine learning &amp; AI · Python</span>
-      <div class="brand">
-        <div class="icon">IK</div>
-        <div>
-          <h1>imgkit</h1>
-          <p class="sub">Image processing, written out — 2D convolution, Gaussian &amp; median filters, Sobel edges and Otsu threshold on canvas, before/after side by side.</p>
-        </div>
-      </div>
+      <div class="brand"><div>
+          <h1>Take a picture apart</h1>
+          <p class="sub lede">Blur it, clean it, trace its outline. Every filter here is written out by hand, and you can watch one work pixel by pixel. Bring your own photo, or point your camera at something.</p>
+      </div></div>
       <div class="actions">
-        <a class="btn" href="https://github.com/umer-78/image-toolkit">GitHub</a>
+        <a class="btn primary" href="#darkroom">Open the darkroom</a>
+        <a class="btn" href="https://github.com/umer-78/image-toolkit">See the code</a>
       </div>
-      <div class="fx-tags"><div><span>python</span><span>computer-vision</span><span>numpy</span><span>convolution</span><span>edge-detection</span></div></div>
+      <div class="fx-live">
+        <div class="fx-live-stats"><div><b id="hSize">480×320</b><span>pixels in the picture</span></div><div><b id="hSteps">3</b><span>filters stacked on it</span></div><div><b id="hMs">…</b><span>to run them on your device</span></div></div>
+        <div class="fx-live-acts" id="hActs"></div>
+        <p class="fx-live-note">Each block is a pixel, taller when it’s brighter. The line passing through is the filter at work.</p>
+      </div>
     </header>
 
-    <section class="card d1">
-      <h2>Source image</h2>
-      <div class="row">
-        <div class="filebtn">
-          <input type="file" id="fileIn" accept="image/*" aria-label="Upload image">
-          <span>Upload image…</span>
+    <section class="card" id="darkroom" aria-labelledby="dark-h" data-fx-noreset>
+      <h2 id="dark-h">The darkroom</h2>
+      <div class="bench">
+        <div class="easel">
+          <div class="sources" id="sources" role="group" aria-label="Picture"></div>
+          <div class="print" id="print"><canvas id="after"></canvas><canvas id="before" aria-hidden="true"></canvas><i class="split" aria-hidden="true"></i><input type="range" id="split" min="0" max="100" value="38" aria-label="How much of the original to show"><span class="side left">Before</span><span class="side right">After</span></div>
+          <video id="cam" playsinline muted hidden></video>
+          <p class="fine" id="printSays" aria-live="polite"></p>
         </div>
-        <div style="flex:0 0 auto">
-          <button id="sampleBtn" type="button">Regenerate sample</button>
-        </div>
-        <div style="flex:0 0 auto">
-          <button id="noiseBtn" type="button">Add salt &amp; pepper</button>
-        </div>
-        <div>
-          <label for="maxDim">Max working size (px)</label>
-          <input id="maxDim" type="number" min="64" max="640" step="32" value="320">
+        <div class="recipe">
+          <h3>What happens to it</h3>
+          <ol id="steps"></ol>
+          <p class="fine" id="noSteps">Nothing yet. Add a filter below.</p>
+          <div class="adders" id="adders" role="group" aria-label="Add a filter"></div>
+          <h3>Or start from one of these</h3>
+          <div class="seg" id="recipes" role="group" aria-label="Ready-made recipes"></div>
         </div>
       </div>
-      <p class="note">Sample is a fixed-seed procedural scene (shapes + gradients) so every run is comparable — same idea as <code>tools/make_images.py</code>.</p>
+      <div class="export"><button type="button" class="primary" id="save">Download the result</button><details id="codeBox"><summary>The same thing in Python</summary><pre tabindex="0"><code id="code"></code></pre><button type="button" id="copy">Copy</button></details></div>
+      <p class="problem" id="problem" role="alert" hidden></p>
     </section>
 
-    <section class="card d2">
-      <h2>Apply a filter</h2>
-      <div class="filters" role="toolbar" aria-label="Filters">
-        <button type="button" data-f="none" class="active">Original</button>
-        <button type="button" data-f="grayscale">Grayscale</button>
-        <button type="button" data-f="blur">Gaussian blur</button>
-        <button type="button" data-f="median">Median 3×3</button>
-        <button type="button" data-f="sharpen">Sharpen</button>
-        <button type="button" data-f="sobel">Sobel edges</button>
-        <button type="button" data-f="edges">Canny-style edges</button>
-        <button type="button" data-f="otsu">Otsu threshold</button>
-        <button type="button" data-f="equalize">Equalise</button>
+    <section class="card" id="grid" aria-labelledby="grid-h" data-fx-noreset>
+      <h2 id="grid-h">What a filter really does</h2>
+      <p class="lead">Nine weights slide over the picture. At each stop, the nine pixels underneath are multiplied by them and added up to make one new pixel. That’s all. Brighter pixels stand taller here.</p>
+      <div class="stage3d" id="scan" aria-label="A small patch of the picture in 3D, before and after. Drag or use the arrow keys to turn it."></div>
+      <p class="big-line" id="sum" aria-live="off"></p>
+      <div class="weights">
+        <div><h3>The nine weights</h3><div class="nine" id="nine" role="group" aria-label="The nine weights"></div><div class="seg" id="presets" role="group" aria-label="Weights to start from"></div></div>
+        <div><h3>Where to look</h3><div class="finder" id="finder"><canvas id="mini"></canvas><button type="button" id="spot" aria-label="Patch to look at. Use the arrow keys to move it."></button></div><p class="fine">Drag the square to look at another part.</p></div>
+        <div><h3>On the whole picture</h3><canvas id="whole" role="img" aria-label="The whole picture through these nine weights"></canvas><button type="button" id="use">Add these to the darkroom</button></div>
       </div>
-
-      <div class="row">
-        <div>
-          <label for="sigma">Gaussian σ <span class="val" id="sigmaVal">1.5</span></label>
-          <input type="range" id="sigma" min="0.5" max="4" step="0.1" value="1.5">
-        </div>
-        <div>
-          <label for="low">Edge low <span class="val" id="lowVal">0.10</span></label>
-          <input type="range" id="low" min="0.02" max="0.5" step="0.01" value="0.1">
-        </div>
-        <div>
-          <label for="high">Edge high <span class="val" id="highVal">0.25</span></label>
-          <input type="range" id="high" min="0.05" max="0.8" step="0.01" value="0.25">
-        </div>
-        <div style="flex:0 0 auto">
-          <button class="primary" id="applyBtn" type="button">Apply</button>
-        </div>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><div class="k">Filter</div><div class="v" id="statFilter">original</div></div>
-        <div class="stat"><div class="k">Kernel</div><div class="v" id="statKernel">—</div></div>
-        <div class="stat"><div class="k">Multiply counts</div><div class="v" id="statMult">—</div></div>
-        <div class="stat"><div class="k">Wall time</div><div class="v" id="statTime">—</div></div>
-      </div>
+      <p class="big-line small" id="kernelSays" aria-live="polite"></p>
+      <label class="check"><input type="checkbox" id="flip"> Turn the nine weights upside down first</label><p class="fine" id="flipSays" aria-live="polite"></p>
     </section>
 
-    <section class="card d3">
-      <h2>Before / after</h2>
-      <div class="panes">
-        <div class="pane">
-          <h3>Original</h3>
-          <canvas id="srcCanvas" width="320" height="320" aria-label="Original image"></canvas>
-        </div>
-        <div class="pane">
-          <h3>Result</h3>
-          <canvas id="outCanvas" width="320" height="320" aria-label="Filtered result"></canvas>
-        </div>
-      </div>
-      <p class="note" id="explain">Pick a filter and press Apply — or click a filter button to run it immediately.</p>
+    <section class="card" id="trace" aria-labelledby="trace-h" data-fx-noreset>
+      <h2 id="trace-h">Finding an outline takes four steps</h2>
+      <p class="lead">Most homemade edge detectors stop after the second one, and their lines come out fat and smeared.</p>
+      <div class="four" id="four" role="group" aria-label="Steps of the outline"></div>
+      <div class="big-step"><canvas id="stepBig" role="img" aria-label="The chosen step, enlarged"></canvas><div><p class="big-line small" id="stepSays" aria-live="polite"></p><div class="field"><label for="soft">Soften first <output id="softV"></output></label><input id="soft" type="range" min="0.6" max="4" step="0.2" value="1.4"></div><div class="field"><label for="hi">A strong edge is at least <output id="hiV"></output></label><input id="hi" type="range" min="5" max="70" step="1" value="25"></div><div class="field"><label for="lo">A weak one is at least <output id="loV"></output></label><input id="lo" type="range" min="2" max="50" step="1" value="10"></div><p class="fine">Both are shares of the steepest edge in this picture, so a dim photo works as well as a bright one.</p></div></div>
     </section>
 
-    <div class="grid two">
-      <section class="card d4">
-        <h2>Convolution is not correlation</h2>
-        <p class="muted" style="margin-top:0">Almost every "convolution" in image code is correlation: the kernel slides in place, no flip. For symmetric kernels (box, Gaussian) they match. For Sobel they differ by sign — <code>correlate(sobel) == -convolve(sobel)</code>.</p>
-        <p class="muted" style="margin-bottom:0">The UI notes cover both mental models; edges use <b>correlation</b> like the Python <code>correlate()</code> path.</p>
-      </section>
-
-      <section class="card d5">
-        <h2>Separable Gaussian</h2>
-        <p class="muted" style="margin-top:0">A 2D Gaussian is rank-1: two 1D passes cost O(k) per pixel instead of O(k²). The kernel line counts above show the speed-up for the current σ.</p>
-        <p class="muted" style="margin-bottom:0">Padding reflects (not zeros), so edges do not invent a black frame for the detector to find.</p>
-      </section>
-    </div>
-
-    <section class="card d6">
-      <h2>What each filter does</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Filter</th><th>Arithmetic</th></tr></thead>
-          <tbody>
-            <tr><td>Grayscale</td><td><code>0.2126R + 0.7152G + 0.0722B</code> (Rec. 709, not average)</td></tr>
-            <tr><td>Gaussian blur</td><td>separable 1D passes, radius = ⌈3σ⌉</td></tr>
-            <tr><td>Median 3×3</td><td>neighbourhood median — kills salt &amp; pepper</td></tr>
-            <tr><td>Sharpen</td><td><code>I − strength · Laplacian(I)</code></td></tr>
-            <tr><td>Sobel edges</td><td>‖∇I‖ via 3×3 correlate with sobel-x / sobel-y</td></tr>
-            <tr><td>Canny-style</td><td>blur → gradients → non-max suppression → hysteresis</td></tr>
-            <tr><td>Otsu</td><td>maximise between-class variance; mid of tied range</td></tr>
-            <tr><td>Equalise</td><td>CDF stretch over 256 bins</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <section class="card" id="specks" aria-labelledby="specks-h" data-fx-noreset>
+      <h2 id="specks-h">Blur can’t clean up specks</h2>
+      <p class="lead">Turn up the damage and compare two repairs. A blur averages each speck into its neighbours. A median asks what most of the neighbours say, and ignores it.</p>
+      <div class="field narrow"><label for="salt">Pixels ruined <output id="saltV"></output></label><input id="salt" type="range" min="1" max="40" value="8"></div>
+      <div class="three" id="three"></div>
+      <p class="big-line" id="saltSays" aria-live="polite"></p>
     </section>
 
-    <footer>42 tests · Python 3.10–3.12 · sample images from a fixed seed · Built by <a href="https://github.com/umer-78">Umer Hashmi</a></footer>
+    <section class="card" id="tones" aria-labelledby="tones-h" data-fx-noreset>
+      <h2 id="tones-h">Where does dark end?</h2>
+      <p class="lead">To turn a picture black and white, something has to pick the cut. Move it yourself, then see where the arithmetic puts it: the point that leaves the two groups furthest apart.</p>
+      <div class="tone"><canvas id="cutPic" role="img" aria-label="The picture in black and white at this cut"></canvas><div><canvas id="hist" aria-hidden="true"></canvas><div class="field"><label for="cut">The cut, from black at 0 to white at 255 <output id="cutV"></output></label><input id="cut" type="range" min="0" max="255" step="1" value="128"></div><button type="button" id="auto">Let the arithmetic choose</button><p class="big-line small" id="cutSays" aria-live="polite"></p></div></div>
+    </section>
+
+    <section class="card" id="race" aria-labelledby="race-h" data-fx-noreset>
+      <h2 id="race-h">Same blur, a fraction of the work</h2>
+      <p class="lead">A blur can be one big square of weights, or one row and then one column. The answers are the same. Run both on your own machine.</p>
+      <div class="field narrow"><label for="sig">Softness <output id="sigV"></output></label><input id="sig" type="range" min="1" max="6" step="0.5" value="3"></div>
+      <div class="racers" id="racers"></div>
+      <button type="button" class="primary" id="go">Run the race</button>
+      <p class="big-line" id="raceSays" aria-live="polite"></p>
+    </section>
+
+    <footer>Every filter gives the same numbers as <a href="https://github.com/umer-78/image-toolkit">the Python package</a>, and the tests check that. The still life was drawn by a small ray tracer in the same repository. Built by <a href="https://github.com/umer-78">Umer Hashmi</a>.</footer>
   </div>
-
-  <script>
-    'use strict';
-    const $ = id => document.getElementById(id);
-    const LUMA = [0.2126, 0.7152, 0.0722];
-
-    // ---- Image data as Float32 planar-ish RGBA ----
-    // Image = { w, h, data: Float32Array length w*h*4 } values 0..255
-
-    function mulberry32(a) {
-      return function() {
-        let t = a += 0x6D2B79F5;
-        t = Math.imul(t ^ t >>> 15, t | 1);
-        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-        return ((t ^ t >>> 14) >>> 0) / 4294967296;
-      };
-    }
-
-    function makeSample(w, h, seed = 42) {
-      const data = new Float32Array(w * h * 4);
-      const rng = mulberry32(seed);
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const i = (y * w + x) * 4;
-          // sky gradient
-          let r = 70 + (y / h) * 60;
-          let g = 120 + (y / h) * 40;
-          let b = 200 - (y / h) * 50;
-          // sun
-          const sun = Math.hypot(x - w * 0.78, y - h * 0.22);
-          if (sun < w * 0.1) { r = 255; g = 230; b = 80; }
-          // ground
-          if (y > h * 0.62) { r = 60 + (y / h) * 30; g = 140; b = 70; }
-          // red square
-          if (x > w * 0.15 && x < w * 0.4 && y > h * 0.35 && y < h * 0.6) { r = 220; g = 50; b = 50; }
-          // blue circle
-          if (Math.hypot(x - w * 0.55, y - h * 0.5) < w * 0.12) { r = 40; g = 90; b = 230; }
-          // triangle-ish diamond
-          if (Math.abs(x - w * 0.3) + Math.abs(y - h * 0.78) < w * 0.1) { r = 250; g = 200; b = 40; }
-          // slight grain
-          const n = (rng() - 0.5) * 6;
-          data[i] = clamp(r + n);
-          data[i + 1] = clamp(g + n);
-          data[i + 2] = clamp(b + n);
-          data[i + 3] = 255;
-        }
-      }
-      return { w, h, data };
-    }
-
-    function addSaltPepper(img, amount = 0.04) {
-      const rng = mulberry32(7);
-      const out = clone(img);
-      for (let p = 0; p < img.w * img.h; p++) {
-        const t = rng();
-        if (t < amount / 2) {
-          out.data[p * 4] = out.data[p * 4 + 1] = out.data[p * 4 + 2] = 0;
-        } else if (t < amount) {
-          out.data[p * 4] = out.data[p * 4 + 1] = out.data[p * 4 + 2] = 255;
-        }
-      }
-      return out;
-    }
-
-    function clone(img) {
-      return { w: img.w, h: img.h, data: img.data.slice() };
-    }
-    function clamp(v) { return v < 0 ? 0 : v > 255 ? 255 : v; }
-
-    function toGray(img) {
-      const out = new Float32Array(img.w * img.h);
-      for (let p = 0; p < img.w * img.h; p++) {
-        out[p] = LUMA[0] * img.data[p * 4] + LUMA[1] * img.data[p * 4 + 1] + LUMA[2] * img.data[p * 4 + 2];
-      }
-      return { w: img.w, h: img.h, data: out };
-    }
-
-    function grayToImg(g) {
-      const data = new Float32Array(g.w * g.h * 4);
-      for (let p = 0; p < g.w * g.h; p++) {
-        const v = clamp(g.data[p]);
-        data[p * 4] = data[p * 4 + 1] = data[p * 4 + 2] = v;
-        data[p * 4 + 3] = 255;
-      }
-      return { w: g.w, h: g.h, data };
-    }
-
-    // Reflect pad helper: index into padded coordinates
-    function refl(i, n) {
-      if (i < 0) return -i - 1 < n ? -i - 1 : 0;
-      if (i >= n) return 2 * n - i - 2 >= 0 ? 2 * n - i - 2 : n - 1;
-      return i;
-    }
-
-    // Correlate a single-channel image with a kernel (odd size), reflect padding
-    function correlateGray(gray, kernel) {
-      const { w, h } = gray;
-      const k = kernel; // flat array, ks x ks
-      const ks = Math.round(Math.sqrt(k.length));
-      const half = ks >> 1;
-      const out = new Float32Array(w * h);
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          let sum = 0;
-          for (let ky = -half; ky <= half; ky++) {
-            const yy = refl(y + ky, h);
-            for (let kx = -half; kx <= half; kx++) {
-              const xx = refl(x + kx, w);
-              sum += gray.data[yy * w + xx] * k[(ky + half) * ks + (kx + half)];
-            }
-          }
-          out[y * w + x] = sum;
-        }
-      }
-      return { w, h, data: out };
-    }
-
-    function gaussian1d(sigma) {
-      const radius = Math.max(1, Math.ceil(3 * sigma));
-      const size = 2 * radius + 1;
-      const line = new Float32Array(size);
-      let sum = 0;
-      for (let i = 0; i < size; i++) {
-        const x = i - radius;
-        line[i] = Math.exp(-(x * x) / (2 * sigma * sigma));
-        sum += line[i];
-      }
-      for (let i = 0; i < size; i++) line[i] /= sum;
-      return line;
-    }
-
-    function convolveSeparableGray(gray, row, col) {
-      // horizontal: row as 1×n kernel
-      const { w, h } = gray;
-      const halfR = (row.length - 1) >> 1;
-      const halfC = (col.length - 1) >> 1;
-      const tmp = new Float32Array(w * h);
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          let s = 0;
-          for (let i = 0; i < row.length; i++) s += gray.data[y * w + refl(x + i - halfR, w)] * row[i];
-          tmp[y * w + x] = s;
-        }
-      }
-      const out = new Float32Array(w * h);
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          let s = 0;
-          for (let i = 0; i < col.length; i++) s += tmp[refl(y + i - halfC, h) * w + x] * col[i];
-          out[y * w + x] = s;
-        }
-      }
-      return { w, h, data: out };
-    }
-
-    function gaussianBlur(img, sigma) {
-      const gray = toGray(img);
-      const line = gaussian1d(sigma);
-      const blurred = convolveSeparableGray(gray, line, line);
-      return grayToImg(blurred);
-    }
-
-    function gaussianBlurRGB(img, sigma) {
-      // blur each channel with separable passes
-      const { w, h } = img;
-      const line = gaussian1d(sigma);
-      const half = (line.length - 1) >> 1;
-      const tmp = new Float32Array(img.data.length);
-      const out = new Float32Array(img.data.length);
-      for (let c = 0; c < 3; c++) {
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            let s = 0;
-            for (let i = 0; i < line.length; i++) s += img.data[(y * w + refl(x + i - half, w)) * 4 + c] * line[i];
-            tmp[(y * w + x) * 4 + c] = s;
-          }
-        }
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            let s = 0;
-            for (let i = 0; i < line.length; i++) s += tmp[(refl(y + i - half, h) * w + x) * 4 + c] * line[i];
-            out[(y * w + x) * 4 + c] = s;
-          }
-        }
-      }
-      for (let p = 0; p < w * h; p++) out[p * 4 + 3] = 255;
-      return { w, h, data: out };
-    }
-
-    function medianFilter(img, size = 3) {
-      const { w, h } = img;
-      const half = size >> 1;
-      const out = new Float32Array(img.data.length);
-      const win = new Float32Array(size * size);
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          for (let c = 0; c < 3; c++) {
-            let n = 0;
-            for (let ky = -half; ky <= half; ky++) {
-              const yy = refl(y + ky, h);
-              for (let kx = -half; kx <= half; kx++) {
-                win[n++] = img.data[(yy * w + refl(x + kx, w)) * 4 + c];
-              }
-            }
-            // insertion sort small array
-            for (let i = 1; i < n; i++) {
-              const v = win[i];
-              let j = i - 1;
-              while (j >= 0 && win[j] > v) { win[j + 1] = win[j]; j--; }
-              win[j + 1] = v;
-            }
-            out[(y * w + x) * 4 + c] = win[n >> 1];
-          }
-          out[(y * w + x) * 4 + 3] = 255;
-        }
-      }
-      return { w, h, data: out };
-    }
-
-    function convolveRGB(img, kernel) {
-      const { w, h } = img;
-      const ks = Math.round(Math.sqrt(kernel.length));
-      const half = ks >> 1;
-      const out = new Float32Array(img.data.length);
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          for (let c = 0; c < 3; c++) {
-            let sum = 0;
-            for (let ky = -half; ky <= half; ky++) {
-              const yy = refl(y + ky, h);
-              for (let kx = -half; kx <= half; kx++) {
-                const xx = refl(x + kx, w);
-                sum += img.data[(yy * w + xx) * 4 + c] * kernel[(ky + half) * ks + (kx + half)];
-              }
-            }
-            out[(y * w + x) * 4 + c] = sum;
-          }
-          out[(y * w + x) * 4 + 3] = 255;
-        }
-      }
-      return { w, h, data: out };
-    }
-
-    function laplacian() { return [0, 1, 0, 1, -4, 1, 0, 1, 0]; }
-
-    function sharpenImage(img, strength = 1.0) {
-      const lap = convolveRGB(img, laplacian());
-      const out = new Float32Array(img.data.length);
-      for (let i = 0; i < img.data.length; i += 4) {
-        out[i] = clamp(img.data[i] - strength * lap.data[i]);
-        out[i + 1] = clamp(img.data[i + 1] - strength * lap.data[i + 1]);
-        out[i + 2] = clamp(img.data[i + 2] - strength * lap.data[i + 2]);
-        out[i + 3] = 255;
-      }
-      return { w: img.w, h: img.h, data: out };
-    }
-
-    function sobelX() { return [-1, 0, 1, -2, 0, 2, -1, 0, 1]; }
-    function sobelY() { return [-1, -2, -1, 0, 0, 0, 1, 2, 1]; }
-
-    function gradients(gray) {
-      const gx = correlateGray(gray, sobelX());
-      const gy = correlateGray(gray, sobelY());
-      const mag = new Float32Array(gray.w * gray.h);
-      const dir = new Float32Array(gray.w * gray.h);
-      for (let i = 0; i < mag.length; i++) {
-        mag[i] = Math.hypot(gx.data[i], gy.data[i]);
-        dir[i] = Math.atan2(gy.data[i], gx.data[i]);
-      }
-      return { w: gray.w, h: gray.h, mag, dir };
-    }
-
-    function nonMaxSuppression(mag, dir, w, h) {
-      const out = new Float32Array(w * h);
-      const angle = new Float32Array(w * h);
-      for (let i = 0; i < angle.length; i++) {
-        let a = (dir[i] * 180 / Math.PI) % 180;
-        if (a < 0) a += 180;
-        angle[i] = a;
-      }
-      for (let y = 1; y < h - 1; y++) {
-        for (let x = 1; x < w - 1; x++) {
-          const i = y * w + x;
-          const a = angle[i];
-          let n1, n2;
-          if ((a < 22.5) || (a >= 157.5)) { n1 = mag[i - 1]; n2 = mag[i + 1]; }
-          else if (a < 67.5) { n1 = mag[i - w + 1]; n2 = mag[i + w - 1]; }
-          else if (a < 112.5) { n1 = mag[i - w]; n2 = mag[i + w]; }
-          else { n1 = mag[i - w - 1]; n2 = mag[i + w + 1]; }
-          if (mag[i] >= n1 && mag[i] >= n2) out[i] = mag[i];
-        }
-      }
-      return out;
-    }
-
-    function hysteresis(thin, w, h, low, high) {
-      const strong = new Uint8Array(w * h);
-      const weak = new Uint8Array(w * h);
-      const kept = new Uint8Array(w * h);
-      for (let i = 0; i < thin.length; i++) {
-        if (thin[i] >= high) { strong[i] = 1; kept[i] = 1; }
-        else if (thin[i] >= low) weak[i] = 1;
-      }
-      let changed = true;
-      while (changed) {
-        changed = false;
-        const next = kept.slice();
-        for (let y = 1; y < h - 1; y++) {
-          for (let x = 1; x < w - 1; x++) {
-            const i = y * w + x;
-            if (!weak[i] || kept[i]) continue;
-            let touch = 0;
-            for (let dy = -1; dy <= 1 && !touch; dy++) {
-              for (let dx = -1; dx <= 1; dx++) {
-                if (dx === 0 && dy === 0) continue;
-                if (kept[(y + dy) * w + (x + dx)]) { touch = 1; break; }
-              }
-            }
-            if (touch) { next[i] = 1; changed = true; }
-          }
-        }
-        kept.set(next);
-      }
-      const out = new Float32Array(w * h);
-      for (let i = 0; i < out.length; i++) out[i] = kept[i] ? 255 : 0;
-      return out;
-    }
-
-    function sobelEdges(img) {
-      const gray = toGray(img);
-      const g = gradients(gray);
-      const out = new Float32Array(img.w * img.h);
-      const peak = Math.max(...g.mag, 1);
-      for (let i = 0; i < out.length; i++) out[i] = clamp(g.mag[i] / peak * 255);
-      return grayToImg({ w: img.w, h: img.h, data: out });
-    }
-
-    function cannyEdges(img, sigma, lowF, highF) {
-      const gray0 = toGray(img);
-      const line = gaussian1d(sigma);
-      const smoothed = convolveSeparableGray(gray0, line, line);
-      const g = gradients(smoothed);
-      const thin = nonMaxSuppression(g.mag, g.dir, img.w, img.h);
-      let peak = 0;
-      for (let i = 0; i < thin.length; i++) if (thin[i] > peak) peak = thin[i];
-      if (peak === 0) peak = 1;
-      const binary = hysteresis(thin, img.w, img.h, lowF * peak, highF * peak);
-      return grayToImg({ w: img.w, h: img.h, data: binary });
-    }
-
-    function otsuThreshold(gray) {
-      const counts = new Float64Array(256);
-      let min = Infinity, max = -Infinity;
-      for (let i = 0; i < gray.data.length; i++) {
-        const v = gray.data[i];
-        if (v < min) min = v;
-        if (v > max) max = v;
-      }
-      if (max <= min) return min;
-      const bins = 256;
-      const width = (max - min) / bins;
-      for (let i = 0; i < gray.data.length; i++) {
-        let b = Math.floor((gray.data[i] - min) / width);
-        if (b >= bins) b = bins - 1;
-        if (b < 0) b = 0;
-        counts[b]++;
-      }
-      const centres = [];
-      for (let b = 0; b < bins; b++) centres.push(min + (b + 0.5) * width);
-      const total = gray.data.length;
-      let sumLow = 0, sumTotal = 0;
-      for (let b = 0; b < bins; b++) { sumTotal += counts[b] * centres[b]; }
-      let wLow = 0, best = -1, between = new Float64Array(bins);
-      for (let b = 0; b < bins; b++) {
-        wLow += counts[b];
-        sumLow += counts[b] * centres[b];
-        const wHigh = total - wLow;
-        if (wLow === 0 || wHigh === 0) { between[b] = 0; continue; }
-        const meanLow = sumLow / wLow;
-        const meanHigh = (sumTotal - sumLow) / wHigh;
-        between[b] = wLow * wHigh * (meanLow - meanHigh) ** 2;
-        if (between[b] > best) best = between[b];
-      }
-      // middle of tied range (Python uses >= best - 1e-12)
-      const tied = [];
-      for (let b = 0; b < bins; b++) if (between[b] >= best - 1e-9) tied.push(b);
-      return centres[tied[Math.floor(tied.length / 2)]];
-    }
-
-    function otsuImage(img) {
-      const gray = toGray(img);
-      const level = otsuThreshold(gray);
-      const out = new Float32Array(gray.data.length);
-      for (let i = 0; i < out.length; i++) out[i] = gray.data[i] > level ? 255 : 0;
-      return { img: grayToImg({ w: img.w, h: img.h, data: out }), level };
-    }
-
-    function equaliseImage(img) {
-      const gray = toGray(img);
-      const counts = new Float64Array(256);
-      const q = new Uint8Array(gray.data.length);
-      for (let i = 0; i < gray.data.length; i++) {
-        let v = Math.round(gray.data[i]);
-        if (v < 0) v = 0; if (v > 255) v = 255;
-        q[i] = v;
-        counts[v]++;
-      }
-      const cdf = new Float64Array(256);
-      let acc = 0;
-      for (let b = 0; b < 256; b++) { acc += counts[b]; cdf[b] = acc; }
-      const cdfMin = cdf.find(v => v > 0) || 0;
-      const denom = gray.data.length - cdfMin || 1;
-      const out = new Float32Array(gray.data.length);
-      for (let i = 0; i < out.length; i++) {
-        out[i] = (cdf[q[i]] - cdfMin) / denom * 255;
-      }
-      return grayToImg({ w: img.w, h: img.h, data: out });
-    }
-
-    function grayscaleImg(img) {
-      return grayToImg(toGray(img));
-    }
-
-    // ---- Canvas I/O ----
-    function imgToCanvas(img, canvas) {
-      canvas.width = img.w;
-      canvas.height = img.h;
-      const ctx = canvas.getContext('2d');
-      const id = ctx.createImageData(img.w, img.h);
-      for (let i = 0; i < img.w * img.h; i++) {
-        id.data[i * 4] = clamp(Math.round(img.data[i * 4]));
-        id.data[i * 4 + 1] = clamp(Math.round(img.data[i * 4 + 1]));
-        id.data[i * 4 + 2] = clamp(Math.round(img.data[i * 4 + 2]));
-        id.data[i * 4 + 3] = img.data[i * 4 + 3] < 0 ? 0 : 255;
-      }
-      ctx.putImageData(id, 0, 0);
-    }
-
-    function canvasToImg(canvas) {
-      const ctx = canvas.getContext('2d');
-      const id = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const data = new Float32Array(id.data.length);
-      for (let i = 0; i < id.data.length; i++) data[i] = id.data[i];
-      return { w: canvas.width, h: canvas.height, data };
-    }
-
-    function fitImage(img, maxDim) {
-      const scale = Math.min(1, maxDim / Math.max(img.w, img.h));
-      if (scale >= 1) return img;
-      const w = Math.max(1, Math.round(img.w * scale));
-      const h = Math.max(1, Math.round(img.h * scale));
-      // nearest-neighbour for simplicity / speed
-      const data = new Float32Array(w * h * 4);
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const sx = Math.min(img.w - 1, Math.floor(x * img.w / w));
-          const sy = Math.min(img.h - 1, Math.floor(y * img.h / h));
-          const si = (sy * img.w + sx) * 4;
-          const di = (y * w + x) * 4;
-          data[di] = img.data[si];
-          data[di + 1] = img.data[si + 1];
-          data[di + 2] = img.data[si + 2];
-          data[di + 3] = img.data[si + 3];
-        }
-      }
-      return { w, h, data };
-    }
-
-    // ---- App state ----
-    let original = makeSample(320, 320);
-    let currentFilter = 'none';
-
-    const EXPLAIN = {
-      none: 'Original pixels, untouched.',
-      grayscale: 'Rec. 709 luma: 0.2126R + 0.7152G + 0.0722B — green contributes most of perceived brightness.',
-      blur: 'Separable Gaussian: two 1D passes with reflect padding (radius = ⌈3σ⌉).',
-      median: 'Neighbourhood median per channel — a lone speck is outnumbered and disappears; a blur would smear it.',
-      sharpen: 'I − Laplacian(I): adds back the high frequencies a blur removes.',
-      sobel: 'Correlate with Sobel-x / Sobel-y, magnitude ‖∇I‖ normalised to the image peak.',
-      edges: 'blur → gradients → non-max suppression (thin to ridges) → hysteresis (two thresholds + connectivity).',
-      otsu: 'Between-class variance maximised over 256 bins; mid of the tied range, so the cut sits in the valley.',
-      equalize: 'Empirical CDF stretched across 0–255 — spreads the tones the image actually uses.'
-    };
-
-    function runFilter(name) {
-      currentFilter = name;
-      document.querySelectorAll('.filters button').forEach(b => {
-        b.classList.toggle('active', b.dataset.f === name);
-      });
-      const sigma = +$('sigma').value;
-      const low = +$('low').value;
-      const high = +$('high').value;
-      const t0 = performance.now();
-      let result = original;
-      let kernelInfo = '—', multInfo = '—';
-
-      switch (name) {
-        case 'grayscale':
-          result = grayscaleImg(original);
-          kernelInfo = 'luma weights';
-          multInfo = '3 / px';
-          break;
-        case 'blur': {
-          const line = gaussian1d(sigma);
-          const k = line.length;
-          result = gaussianBlurRGB(original, sigma);
-          kernelInfo = `${k}×1 separable (σ=${sigma})`;
-          multInfo = `${2 * k} vs ${k * k} 2D / px`;
-          break;
-        }
-        case 'median':
-          result = medianFilter(original, 3);
-          kernelInfo = '3×3 median';
-          multInfo = '9 sorts / px';
-          break;
-        case 'sharpen':
-          result = sharpenImage(original, 1.0);
-          kernelInfo = '3×3 Laplacian';
-          multInfo = '18 / px';
-          break;
-        case 'sobel':
-          result = sobelEdges(original);
-          kernelInfo = 'Sobel 3×3 ×2';
-          multInfo = '18 / px';
-          break;
-        case 'edges':
-          result = cannyEdges(original, sigma, low, high);
-          kernelInfo = `G σ=${sigma} + Sobel + NMS + hysteresis`;
-          multInfo = `${2 * gaussian1d(sigma).length} + 18 / px`;
-          break;
-        case 'otsu': {
-          const o = otsuImage(original);
-          result = o.img;
-          kernelInfo = 'histogram only';
-          multInfo = `threshold ≈ ${o.level.toFixed(1)}`;
-          break;
-        }
-        case 'equalize':
-          result = equaliseImage(original);
-          kernelInfo = 'CDF stretch';
-          multInfo = '256 bins';
-          break;
-        default:
-          result = original;
-      }
-      const ms = performance.now() - t0;
-      imgToCanvas(result, $('outCanvas'));
-      $('statFilter').textContent = name;
-      $('statKernel').textContent = kernelInfo;
-      $('statMult').textContent = multInfo;
-      $('statTime').textContent = ms.toFixed(1) + ' ms';
-      $('explain').textContent = EXPLAIN[name] || '';
-    }
-
-    function resetOriginal(img) {
-      const maxDim = +$('maxDim').value || 320;
-      original = fitImage(img, maxDim);
-      imgToCanvas(original, $('srcCanvas'));
-      runFilter(currentFilter);
-    }
-
-    // events
-    document.querySelectorAll('.filters button').forEach(btn => {
-      btn.addEventListener('click', () => runFilter(btn.dataset.f));
-    });
-    $('applyBtn').addEventListener('click', () => runFilter(currentFilter));
-    $('sigma').addEventListener('input', () => {
-      $('sigmaVal').textContent = (+$('sigma').value).toFixed(1);
-      if (currentFilter === 'blur' || currentFilter === 'edges') runFilter(currentFilter);
-    });
-    $('low').addEventListener('input', () => {
-      $('lowVal').textContent = (+$('low').value).toFixed(2);
-      if (currentFilter === 'edges') runFilter(currentFilter);
-    });
-    $('high').addEventListener('input', () => {
-      $('highVal').textContent = (+$('high').value).toFixed(2);
-      if (currentFilter === 'edges') runFilter(currentFilter);
-    });
-    $('sampleBtn').addEventListener('click', () => {
-      resetOriginal(makeSample(320, 320, (Math.random() * 1e9) | 0));
-    });
-    $('noiseBtn').addEventListener('click', () => {
-      original = addSaltPepper(original, 0.05);
-      imgToCanvas(original, $('srcCanvas'));
-      runFilter(currentFilter);
-    });
-    $('maxDim').addEventListener('change', () => {
-      resetOriginal(makeSample(640, 640, 42));
-    });
-    $('fileIn').addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      const im = new Image();
-      im.onload = () => {
-        const c = document.createElement('canvas');
-        c.width = im.naturalWidth;
-        c.height = im.naturalHeight;
-        c.getContext('2d').drawImage(im, 0, 0);
-        resetOriginal(canvasToImg(c));
-        URL.revokeObjectURL(url);
-      };
-      im.src = url;
-    });
-
-    // boot
-    resetOriginal(makeSample(320, 320));
-  </script>
-
   </main>
-  <!-- site-fixes-js --><script>
-    (() => {
-      const FOCUSABLE = 'a[href],button,input,select,textarea,[tabindex]';
-      const fix = () => {
-        for (const el of document.querySelectorAll('body *')) {
-          if (el.hasAttribute('tabindex') || el.closest('svg')) continue;
-          const cs = getComputedStyle(el);
-          if (!/(auto|scroll)/.test(cs.overflowX + cs.overflowY)) continue;
-          if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1) continue;
-          if (el.querySelector(FOCUSABLE)) continue;
-          el.tabIndex = 0;
-          el.setAttribute('data-scroll-focus', '');
-        }
-      };
-      let t = 0;
-      const soon = () => { clearTimeout(t); t = setTimeout(fix, 400); };
-      window.addEventListener('load', () => { fix(); new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); });
-      window.addEventListener('resize', soon);
-    })();
-  </script>
-  
+<script type="module" src="app.js"></script>
 <!-- fx:v2 --><script type="module" src="fx.js"></script><!-- /fx:v2 -->
 </body>
 </html>

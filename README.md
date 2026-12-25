@@ -6,6 +6,15 @@
 
 **Live demo:** https://umer-78.github.io/image-toolkit/
 
+In the demo you can:
+
+- stack nine filters in any order on a sample, your own photo or your camera, and copy the same recipe as Python
+- watch nine weights slide over a patch of the picture in 3D, with the sum for each pixel written out, and edit the weights
+- step through the four stages of an outline and move its two thresholds
+- compare a blur with a median on a picture you've damaged, and race one big blur against two small passes
+
+Pictures and camera frames stay in the browser.
+
 Image processing written out: 2D convolution, Gaussian and median filters, Otsu
 thresholding and Canny-style edge detection. NumPy holds the arrays and Pillow
 decodes the files; every operation in between is implemented here.
@@ -15,7 +24,7 @@ decodes the files; every operation in between is implemented here.
 *Original, then grayscale, blur, median, sharpen, gradient magnitude, edges,
 Otsu threshold and histogram equalisation — produced by `imgkit sheet`.*
 
-- **42 tests**, Python 3.11–3.14
+- **42 tests**, Python 3.11–3.14, and 10 more that check the demo's JavaScript against this package
 - Sample images are generated from a fixed seed, so every pixel is known and a
   test can assert what a filter should do to it
 
@@ -26,6 +35,7 @@ git clone https://github.com/umer-78/image-toolkit.git
 cd image-toolkit
 pip install -e ".[dev]"
 pytest -q                                          # 42 tests
+node --test tests/web/*.test.mjs                   # 10 tests of the demo, needs Node 22+
 
 imgkit info  data/shapes.png
 imgkit sheet data/shapes.png -o reports/contact-sheet.png
@@ -136,7 +146,9 @@ src/imgkit/imageio.py    read, write, contact sheets
 src/imgkit/cli.py        the `imgkit` command
 data/                    three generated images
 tools/make_images.py     the generator; CI fails if the output drifts
-tests/                   42 tests
+tools/export_demo.py     the demo's pictures (one drawn by a small ray tracer) and the numbers it must match
+docs/imgkit.js           the filters for the browser
+tests/                   42 tests, plus 10 for the demo in tests/web
 ```
 
 ## As a library

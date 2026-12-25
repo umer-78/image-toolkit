@@ -35,3 +35,13 @@ jobs:
           imgkit info data/shapes.png
           imgkit bench data/shapes.png --sigma 4
           imgkit sheet data/shapes.png -o /tmp/sheet.png
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test the demo
+        run: node --test tests/web/*.test.mjs

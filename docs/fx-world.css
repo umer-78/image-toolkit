@@ -32,8 +32,8 @@
 }
 :root[data-world="luxe"] {
   --w-bg: light-dark(#f5efe4, #070605); --w-bg-2: light-dark(#ece3d3, #0e0c09); --w-panel: light-dark(rgb(255 252 246 / .78), rgb(16 14 11 / .78));
-  --w-ink: light-dark(#18140e, #efe6d6); --w-dim: light-dark(#76695a, #9d907c); --w-line: light-dark(rgb(150 112 48 / .55), rgb(201 164 92 / .42));
-  --w-line-soft: light-dark(rgb(150 112 48 / .16), rgb(201 164 92 / .12)); --w-gold: light-dark(#9a7330, #d4b06a); --w-radius: 999px; --w-glow: 1;
+  --w-ink: light-dark(#18140e, #efe6d6); --w-dim: light-dark(#5f5345, #a89b86); --w-line: light-dark(rgb(150 112 48 / .55), rgb(201 164 92 / .42));
+  --w-line-soft: light-dark(rgb(150 112 48 / .16), rgb(201 164 92 / .12)); --w-gold: light-dark(#7a5719, #d4b06a); --w-radius: 999px; --w-glow: 1;
 }
 :root[data-world="neon"] {
   --w-bg: light-dark(#fbf6ff, #07030d); --w-bg-2: light-dark(#f3e9fb, #0e0619); --w-panel: light-dark(rgb(255 255 255 / .76), rgb(14 7 24 / .74));
@@ -62,7 +62,7 @@
 }
 
 /* the page's own tokens follow the world (older pages use a few other names; they follow too) */
-:root[data-world][data-world] {
+:root[data-world][data-world][data-world] {
   --bg: var(--w-bg); --bg-elevated: var(--w-bg-2); --surface: var(--w-panel); --surface-2: var(--w-bg-2); --surface-3: var(--w-bg-2);
   --text: var(--w-ink); --text-secondary: var(--w-dim); --muted: var(--w-dim); --border: var(--w-line-soft); --border-strong: var(--w-line);
   --line: var(--w-line-soft); --ink: var(--w-ink); --fg: var(--w-ink); --panel: var(--w-panel); --card: var(--w-panel); --paper: var(--w-bg);
@@ -163,7 +163,7 @@ html[data-world][data-hero="center"] .fx-cue { display: none; }
 :root[data-world="blueprint"] :is(input, select, textarea) { border-radius: 0 !important; }
 
 /* ---------- terminal: a security console ---------- */
-:root[data-world="terminal"] { --font: var(--mono); }
+:root[data-world="terminal"][data-world][data-world] { --font: var(--mono); }
 :root[data-world="terminal"] body { font-family: var(--mono); background: radial-gradient(120% 80% at 50% 0%, var(--w-bg-2), var(--w-bg) 70%) fixed; }
 :root[data-world="terminal"] body::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: calc(.5 * var(--w-glow));
   background: repeating-linear-gradient(0deg, rgb(0 0 0 / .16) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
@@ -210,7 +210,7 @@ html[data-world][data-hero="center"] .fx-cue { display: none; }
 :root[data-world="lab"] .card h2 { letter-spacing: -.01em; }
 
 /* ---------- luxe: black, gold and a serif ---------- */
-:root[data-world="luxe"] { --fx-display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif; }
+:root[data-world="luxe"][data-world][data-world] { --fx-display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif; }
 :root[data-world="luxe"] body { background: radial-gradient(90% 60% at 70% 0%, color-mix(in srgb, var(--w-gold) 9%, transparent), transparent 60%) fixed, var(--w-bg); }
 :root[data-world="luxe"] header.fx-hero :is(h1, .fx-title) { font-family: var(--fx-display) !important; font-weight: 400 !important; letter-spacing: -.02em !important; line-height: .9 !important; }
 :root[data-world="luxe"] header.fx-hero :is(h1, .fx-title) em { font-style: italic; color: var(--w-gold) !important; -webkit-text-fill-color: var(--w-gold) !important; }
